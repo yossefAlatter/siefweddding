@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #2C2C2C;
+  --accent: #B76E79;
+  --accent-light: #D4A0A6;
+  --accent-dark: #8B4D57;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE3;
+  --slate: #2C2C2C;
+  --slate-light: #5A5A5A;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-slate: var(--slate);
+  --color-slate-light: var(--slate-light);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+html[dir="rtl"] {
+  --font-serif: 'Aref Ruqaa', 'Pinyon Script', serif;
+  --font-script: 'Aref Ruqaa', 'Pinyon Script', cursive;
+  --font-body: 'Aref Ruqaa', 'Cormorant Garamond', serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--cream-dark);
+}
+
+/* Safe area for notched phones */
+.safe-area-top {
+  padding-top: var(--safe-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Font classes */
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* 3D flip card styles */
+.flip-card {
+  perspective: 600px;
+}
+
+.flip-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card-inner.flipped {
+  transform: rotateX(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateX(180deg);
+}
+
+/* Glowing button */
+.glow-btn {
+  box-shadow: 0 0 20px rgba(183, 110, 121, 0.3), 0 0 40px rgba(183, 110, 121, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 30px rgba(183, 110, 121, 0.5), 0 0 60px rgba(183, 110, 121, 0.2);
+}
+
+.glow-btn:active {
+  box-shadow: 0 0 15px rgba(183, 110, 121, 0.4), 0 0 30px rgba(183, 110, 121, 0.15);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Touch-friendly tap targets */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* ========================================
+   RTL Typography — Aref Ruqaa Optimized
+   Based on Arabic web typography research:
+   - Min body: 18px (Arabic needs +1-2px over Latin)
+   - Line-height: 1.7–1.85 body, 1.3–1.4 headings
+   - letter-spacing: 0 (tracking breaks Arabic ligatures)
+   - No text-transform: uppercase (Arabic has no case)
+   - Calligraphic fonts need larger display sizes
+   ======================================== */
+
+html[dir="rtl"] {
+  /* Kill letter-spacing globally — Arabic is connected script */
+  letter-spacing: 0 !important;
+  word-spacing: 0.02em;
+}
+
+/* Body text — 18px minimum, generous line height */
+html[dir="rtl"] .font-body {
+  font-size: 18px;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* Headings — larger sizes to show calligraphic strokes */
+html[dir="rtl"] .font-serif {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* Script / decorative — already large, just fix spacing */
+html[dir="rtl"] .font-script {
+  line-height: 1.2;
+  letter-spacing: 0;
+  word-spacing: 0.03em;
+}
+
+/* Override Tailwind tracking utilities for Arabic — they break ligatures */
+html[dir="rtl"] .tracking-widest,
+html[dir="rtl"] .tracking-\[0\.2em\],
+html[dir="rtl"] .tracking-\[0\.3em\] {
+  letter-spacing: 0 !important;
+}
+
+/* Kill uppercase — Arabic has no case system */
+html[dir="rtl"] .uppercase {
+  text-transform: none !important;
+}
+
+/* ---- Splash Screen ---- */
+html[dir="rtl"] .splash-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.3;
+}
+
+html[dir="rtl"] .splash-subtitle {
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  line-height: 1.6;
+}
+
+/* ---- Hero Section ---- */
+html[dir="rtl"] .hero-subtitle {
+  font-size: clamp(1rem, 3.5vw, 1.6rem);
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .hero-date {
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* ---- Countdown ---- */
+html[dir="rtl"] .countdown-unit .font-serif {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .countdown-unit span:last-child {
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+}
+
+/* ---- Event Details ---- */
+html[dir="rtl"] .detail-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .detail-card p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ---- Wishes ---- */
+html[dir="rtl"] .wishes-title {
+  line-height: 1.3;
+}
+
+html[dir="rtl"] .font-body.text-sm,
+html[dir="rtl"] .font-body.text-xs {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---- Modal ---- */
+html[dir="rtl"] .font-serif.text-lg,
+html[dir="rtl"] .font-serif.text-xl {
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---- Footer ---- */
+html[dir="rtl"] footer .font-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Animation for mobile feel */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Prevent pull-to-refresh on mobile */
+html {
+  overscroll-behavior-y: contain;
+}
+
+/* Mobile viewport height fix */
+@supports (height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+}

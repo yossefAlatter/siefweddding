@@ -1,0 +1,37 @@
+{
+  "splash": {
+    "title": "أنتم مدعوون باحترام",
+    "subtitle": "لاحتفال بزفاف قلبين متحابين",
+    "enter": "ادخل الدعوة"
+  },
+  "hero": {
+    "subtitle": "سيتزوجان",
+    "date": "١٩ نوفمبر ٢٠٢٦"
+  },
+  "countdown": {
+    "title": "يومنا المميز",
+    "subtitle": "العد التنازلي لـ",
+    "days": "أيام",
+    "hours": "ساعات",
+    "minutes": "دقائق",
+    "seconds": "ثواني"
+  },
+  "event": {
+    "title": "انضموا إلينا",
+    "subtitle": "سيشرفنا حضوركم",
+    "dateLabel": "التاريخ",
+    "dateValue": "الخميس، ١٩ نوفمبر ٢٠٢٦",
+    "timeLabel": "الوقت",
+    "timeValue": "الحفل الساعة ٤:٠٠ مساءً",
+    "venueLabel": "المكان",
+    "viewOnMap": "عرض على الخريطة"
+  },
+  "footer": {
+    "madeWith": "صُنع بالحب",
+    "coupleNames": "سيف و منه"
+  },
+  "lang": {
+    "en": "English",
+    "ar": "العربية"
+  }
+}

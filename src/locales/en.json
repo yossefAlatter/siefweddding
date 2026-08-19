@@ -1,0 +1,37 @@
+{
+  "splash": {
+    "title": "You Are Cordially Invited",
+    "subtitle": "To celebrate the union of two hearts",
+    "enter": "Enter Invitation"
+  },
+  "hero": {
+    "subtitle": "Are Getting Married",
+    "date": "November 19, 2026"
+  },
+  "countdown": {
+    "title": "Our Special Day",
+    "subtitle": "Counting Down To",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "event": {
+    "title": "Join Us",
+    "subtitle": "We would be honored by your presence",
+    "dateLabel": "Date",
+    "dateValue": "Thursday, November 19, 2026",
+    "timeLabel": "Time",
+    "timeValue": "Ceremony at 4:00 PM",
+    "venueLabel": "Venue",
+    "viewOnMap": "View on Map"
+  },
+  "footer": {
+    "madeWith": "Made with love",
+    "coupleNames": "Seif & Menna"
+  },
+  "lang": {
+    "en": "English",
+    "ar": "العربية"
+  }
+}
