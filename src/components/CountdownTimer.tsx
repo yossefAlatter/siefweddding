@@ -195,7 +195,7 @@ function FlipDigit({ value, label, isAr }: { value: number; label: string; isAr:
 }
 
 function calculateTimeLeft() {
-  const target = new Date('2026-11-19T00:00:00').getTime();
+  const target = new Date('2026-11-20T00:00:00').getTime();
   const diff = Math.max(0, target - Date.now());
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
